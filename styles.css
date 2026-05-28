@@ -1,0 +1,366 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f3ec;
+  --panel: #fffaf0;
+  --text: #172320;
+  --muted: #617069;
+  --line: #ded5c2;
+  --primary: #0f5c52;
+  --primary-dark: #0a423c;
+  --accent: #b7791f;
+  --deep: #132f2b;
+  --rose: #8f3f45;
+  --right: #197a4b;
+  --wrong: #b82e35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    linear-gradient(135deg, rgba(15, 92, 82, 0.14), transparent 34%),
+    linear-gradient(180deg, #fbf8f1 0%, var(--bg) 52%, #edf3ee 100%);
+  color: var(--text);
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.app {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+.topbar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 22px;
+  min-height: 310px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(222, 213, 194, 0.95);
+  border-radius: 8px;
+  padding: 28px;
+  background:
+    linear-gradient(115deg, rgba(19, 47, 43, 0.96) 0%, rgba(19, 47, 43, 0.9) 52%, rgba(183, 121, 31, 0.2) 100%),
+    repeating-linear-gradient(90deg, rgba(255, 250, 240, 0.04) 0 1px, transparent 1px 34px);
+  color: #fffaf0;
+  box-shadow: 0 18px 46px rgba(19, 47, 43, 0.17);
+}
+
+.topActions {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.brandBlock {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.brandLead {
+  margin-top: 18px;
+  color: rgba(255, 250, 240, 0.82);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.cardFan {
+  position: relative;
+  z-index: 1;
+  width: 300px;
+  aspect-ratio: 1;
+  margin-top: 44px;
+}
+
+.cardFan img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 250, 240, 0.42);
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 24px 46px rgba(0, 0, 0, 0.26);
+  transform: rotate(3deg);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 720px;
+  font-size: clamp(38px, 6vw, 78px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.topbar .eyebrow {
+  color: #e7bc62;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 12px 32px rgba(23, 32, 42, 0.08);
+}
+
+.setupText {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+  max-width: 680px;
+  color: var(--muted);
+}
+
+.setupText h2 {
+  color: var(--text);
+}
+
+.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.secondary {
+  background: rgba(255, 250, 240, 0.92);
+  color: var(--deep);
+  border: 1px solid rgba(255, 250, 240, 0.42);
+}
+
+.panel .secondary {
+  background: #ebe1cc;
+  color: var(--deep);
+}
+
+.quizHeader {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.scoreBadge {
+  min-width: 84px;
+  border: 1px solid rgba(183, 121, 31, 0.34);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--deep);
+  background: #fff6df;
+}
+
+.answers {
+  display: grid;
+  gap: 12px;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: #fff;
+  color: var(--text);
+  text-align: left;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: #f5fbf7;
+}
+
+.answerMark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #eadfcb;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.answer.correct {
+  border-color: var(--right);
+  background: #eef8f2;
+}
+
+.answer.wrong {
+  border-color: var(--wrong);
+  background: #fff1f2;
+}
+
+.feedback {
+  margin-top: 18px;
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: #f3ead9;
+  color: #533b24;
+}
+
+.feedback p + p {
+  margin-top: 8px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 360px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  font: 15px/1.45 Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: #fbfdfe;
+}
+
+textarea:focus {
+  outline: 2px solid rgba(17, 100, 102, 0.22);
+  border-color: var(--primary);
+}
+
+.importMessage {
+  margin-top: 14px;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #eef8f2;
+  color: #155c39;
+}
+
+.importMessage.error {
+  background: #fff1f2;
+  color: var(--wrong);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.splitActions {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.reviewItem {
+  border-left: 4px solid var(--line);
+  padding: 8px 0 8px 14px;
+}
+
+.reviewItem.correct {
+  border-left-color: var(--right);
+}
+
+.reviewItem.wrong {
+  border-left-color: var(--wrong);
+}
+
+.reviewItem p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .app {
+    width: min(100% - 20px, 980px);
+    padding: 16px 0;
+  }
+
+  .topbar,
+  .quizHeader {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .topbar {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .topActions {
+    position: static;
+    display: grid;
+  }
+
+  .cardFan {
+    width: min(230px, 76vw);
+    height: auto;
+    margin-top: 2px;
+  }
+
+  .topbar button,
+  .actions button,
+  .panel button {
+    width: 100%;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Денежные расстановки на картах</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="topbar">
+        <div class="brandBlock">
+          <p class="eyebrow">Академия</p>
+          <h1>Денежные<br>расстановки<br>на картах</h1>
+          <p class="brandLead">Тестовая платформа для учеников курса</p>
+        </div>
+        <div class="cardFan" aria-hidden="true">
+          <img src="academy-cards.jpg" alt="">
+        </div>
+        <div class="topActions">
+          <button id="bankButton" class="secondary" type="button">Банк вопросов</button>
+          <button id="restartButton" class="secondary" type="button">Новый тест</button>
+        </div>
+      </section>
+
+      <section id="setupScreen" class="panel">
+        <div class="setupText">
+          <p class="eyebrow">Проверка знаний</p>
+          <h2>20 случайных вопросов по денежным расстановкам</h2>
+          <p id="bankStatus">
+            Тестер выберет вопросы из вашего списка, перемешает варианты ответов
+            и покажет результат в конце.
+          </p>
+        </div>
+        <button id="startButton" class="primary" type="button">Начать тест</button>
+      </section>
+
+      <section id="bankScreen" class="panel hidden">
+        <div class="setupText">
+          <p class="eyebrow">Банк вопросов</p>
+          <h2>Вставьте вопросы в вашем формате</h2>
+          <p>
+            Можно вставить текст с блоками вида: вопрос, варианты A-D,
+            строка «Правильный ответ», обоснование и файл-источник.
+          </p>
+        </div>
+        <textarea id="questionInput" spellcheck="false" placeholder="Вставьте сюда ваш список вопросов..."></textarea>
+        <div id="importMessage" class="importMessage hidden"></div>
+        <div class="actions splitActions">
+          <button id="clearBankButton" class="secondary" type="button">Очистить</button>
+          <button id="saveBankButton" class="primary" type="button">Сохранить банк</button>
+        </div>
+      </section>
+
+      <section id="quizScreen" class="panel hidden" aria-live="polite">
+        <div class="quizHeader">
+          <div>
+            <p id="progressText" class="eyebrow"></p>
+            <h2 id="questionText"></h2>
+          </div>
+          <div id="scoreBadge" class="scoreBadge">0 / 20</div>
+        </div>
+
+        <div id="answersList" class="answers"></div>
+
+        <div id="feedback" class="feedback hidden"></div>
+
+        <div class="actions">
+          <button id="nextButton" class="primary" type="button" disabled>Следующий вопрос</button>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="panel hidden">
+        <p class="eyebrow">Результат</p>
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+        <div id="reviewList" class="review"></div>
+        <button id="tryAgainButton" class="primary" type="button">Пройти заново</button>
+      </section>
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
